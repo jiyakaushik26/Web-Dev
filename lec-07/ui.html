@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Data</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            width: 220px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>User Data</h1>
+
+    <div id="container"></div>
+
+    <script>
+        async function getData() {
+            try {
+                const res = await fetch("https://hayes-bands-ham-configured.trycloudflare.com/data");
+                const data = await res.json();
+
+                document.getElementById("container").innerHTML =
+                    data.map(item => `
+                        <div class="card">
+                            <h3>${item.name}</h3>
+                            <p>${item.email}</p>
+                        </div>
+                    `).join("");
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById("container").innerHTML =
+                    "<h2>Error fetching data</h2>";
+            }
+        }
+
+        getData();
+    </script>
+
+</body>
+</html>

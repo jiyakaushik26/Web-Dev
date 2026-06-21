@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>users page</h1>
+    <h1>name: <%=jiya.name%></h1>
+    <p>roll no= <%=jiya.rollno%></p>
+    <h2>color=<%=color%></h2>
+    <%if(jiya.age<18){%>
+        <h2> vote nhi de skti</h2>
+    <%}else{%>
+        <h2>vote de skti ho</h2>
+    <%}%>
+    <%for(let i=flag; i<=20; i++){%>
+        <h2><%=i%></h2>
+    <%}%>
+</body>
+</html>
